@@ -155,7 +155,7 @@ em{font-style:italic}
 .row{position:relative;isolation:isolate;border-bottom:1px solid var(--line-d);overflow:hidden}
 .row::before{content:"";position:absolute;inset:0;background:var(--signal);transform:scaleY(0);transform-origin:50% 100%;transition:transform .35s var(--ease-io);z-index:-1}
 .row.open::before{transform:scaleY(1)}
-@media (hover:hover) and (pointer:fine){.row:hover::before{transform:scaleY(1)}.row:hover .r-main{transform:translateX(clamp(8px,1.2vw,20px))}.row:hover .r-a{transform:rotate(45deg)}}
+@media (hover:hover) and (pointer:fine){.row:hover::before{transform:scaleY(1)}.row:hover>.r-in .r-main{transform:translateX(clamp(8px,1.2vw,20px))}.row:hover>.r-in .r-a{transform:rotate(45deg)}}
 .r-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(8rem,auto) 2.2rem;gap:18px;align-items:center;padding:clamp(18px,2.6vw,30px) 0;width:100%;text-align:left;color:inherit}
 .r-main{transition:transform .25s var(--ease-out)}
 .r-t{font:400 clamp(1.35rem,2.5vw,2.4rem)/1.08 var(--serif);letter-spacing:-.018em}
@@ -163,10 +163,10 @@ em{font-style:italic}
 .r-d{text-align:right;opacity:.8}
 .r-a{display:flex;justify-content:flex-end;transition:transform .25s var(--ease-out)}
 .r-a svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5}
-.row.open .r-a{transform:rotate(45deg)}
+.row.open>.r-in .r-a{transform:rotate(45deg)}
 .more{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s var(--ease-out)}
 .more>div{overflow:hidden}
-.row.open .more{grid-template-rows:1fr}
+.row.open>.more{grid-template-rows:1fr}
 .certs{columns:2;column-gap:40px;padding:4px 3rem 26px 0}
 .certs li{break-inside:avoid;padding:7px 0;border-top:1px solid rgba(18,18,17,.22);display:flex;gap:12px;font-size:.95rem}
 .certs li::before{content:"";flex:none;width:7px;height:7px;margin-top:.62em;background:currentColor}
@@ -391,3 +391,17 @@ body[data-page="contacto"] :focus-visible{outline-color:var(--ink)}
 .common h3{font:400 clamp(1.6rem,2.6vw,2.5rem)/1 var(--serif);letter-spacing:-.03em;margin:10px 0 8px}
 .common p{color:var(--bone);font-size:.95rem}
 @media (max-width:860px){.common{grid-template-columns:1fr 1fr;row-gap:20px}.common li:nth-child(3){border-left:0;padding-left:0}}
+
+/* ───── desarrollo: proyectos desplegables ───── */
+.vr .rows{border-color:var(--paper)}
+.vr .row{border-color:var(--line)}
+.vr .row.open{color:var(--ink)}
+@media (hover:hover) and (pointer:fine){.vr .row:hover{color:var(--ink)}}
+.vr .certs li{border-color:rgba(11,11,12,.3)}
+.row.rich.open::before,.row.rich.open:hover::before{transform:scaleY(0)}
+.vr .row.rich.open,.vr .row.rich.open:hover{color:var(--paper)}
+.rich-in{padding:clamp(4px,1vh,10px) 0 clamp(28px,5vh,56px);cursor:auto}
+.rich-in .vr-top{margin-top:clamp(8px,2vh,20px)}
+.rich-in .flow{margin-top:clamp(40px,7vh,80px)}
+.rich-in .demo{margin-top:clamp(36px,6vh,70px)}
+.rich-in .sec-t{margin-top:clamp(40px,7vh,80px)}
