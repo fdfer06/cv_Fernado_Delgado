@@ -129,20 +129,33 @@ function rowHTML(o, uid) {
   var more = "", extra = "";
   if (o.open) {
     more = '<div class="more" id="m' + uid + '"><div><ul class="certs">' + o.open.map(function (c) { return "<li>" + esc(c) + "</li>"; }).join("") + "</ul></div></div>";
+  } else if (o.from) {
+    more = '<div class="more" id="m' + uid + '"><div class="rich-in"></div></div>';
   }
   if (o.link) { extra = '<div class="r-extra"><a class="lnk mono" href="' + o.link[0] + '" target="_blank" rel="noopener">' + o.link[1] + "</a></div>"; }
-  var tag = o.open ? "button" : "div";
-  var attrs = o.open ? ' type="button" aria-expanded="false" aria-controls="m' + uid + '"' : "";
-  return '<li class="row' + (o.open ? " xp" : "") + '" data-cur><' + tag + ' class="r-in"' + attrs + '><span class="r-main"><span class="r-t">' + esc(o.t) + '</span><span class="r-s">' + esc(o.s) + '</span></span><span class="r-d mono">' + esc(o.d) + '</span><span class="r-a" aria-hidden="true">' + (o.open ? ICO.plus : ICO.ne) + "</span></" + tag + ">" + more + extra + "</li>";
+  var exp = !!(o.open || o.from);
+  var tag = exp ? "button" : "div";
+  var attrs = exp ? ' type="button" aria-expanded="false" aria-controls="m' + uid + '"' : "";
+  return '<li class="row' + (exp ? " xp" : "") + (o.from ? " rich" : "") + '" data-cur><' + tag + ' class="r-in"' + attrs + '><span class="r-main"><span class="r-t">' + esc(o.t) + '</span><span class="r-s">' + esc(o.s) + '</span></span><span class="r-d mono">' + esc(o.d) + '</span><span class="r-a" aria-hidden="true">' + (exp ? ICO.plus : ICO.ne) + "</span></" + tag + ">" + more + extra + "</li>";
 }
 function fill(id, arr, off) {
   var el = $(id); if (!el) return;
   el.innerHTML = arr.map(function (o, i) { return rowHTML(o, (off || "") + i); }).join("");
+  arr.forEach(function (o, i) {
+    if (!o.from) return;
+    var node = $(o.from), box = $("#m" + (off || "") + i + " > .rich-in");
+    if (node && box) { node.hidden = false; box.appendChild(node); }
+  });
 }
 function rep(arr, n) { var h = ""; for (var i = 0; i < n; i++) { h += arr.map(function (t) { return "<span>" + esc(t) + "</span>"; }).join(""); } return h; }
 
 fill("#rows-f", FORM, "f"); fill("#rows-e", EXPE, "e"); fill("#rows-s1", SOS_E, "s"); fill("#rows-s2", SOS_F, "t");
-fill("#rows-r", RADAR, "r"); fill("#rows-a", AUTO, "a");
+fill("#rows-r", RADAR, "r");
+var DEV = [
+  { t: "Skyrun · Juego de realidad virtual multijugador", s: "Unity, C#, FishNet y Meta Quest: hasta 8 jugadores en sala", d: "Feb 2025 — Jun 2026", from: "#case-skyrun" },
+  { t: "Radar de licitaciones", s: "Estudio semanal de licitaciones de obra, de la búsqueda al calendario", d: "2026", from: "#case-radar" }
+].concat(AUTO);
+fill("#rows-dev", DEV, "d");
 if ($("#hz-track")) {
   $("#hz-track").innerHTML = YEARS.map(function (y) {
     return '<article class="yr' + (y.i.length > 5 ? " wide" : "") + '"><h2 class="yr-n">' + y.y + "</h2><ul>" + y.i.map(function (it) {
@@ -364,7 +377,11 @@ if (cur && matchMedia("(hover:hover) and (pointer:fine)").matches) {
     var tone = "";
     if (el && el.closest) {
       if (el.closest(".cta-cv,.cp")) tone = "paper";
-      else if (el.closest(".row,.btn-p,.end")) tone = "ink";
+      else if (el.closest(".btn-p,.end")) tone = "ink";
+      else {
+        var row = el.closest(".row");
+        if (row && !(row.classList.contains("rich") && row.classList.contains("open"))) tone = "ink";
+      }
     }
     if (!tone && onOrangePage) tone = "ink";
     cur.classList.toggle("t-ink", tone === "ink");

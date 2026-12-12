@@ -2,95 +2,12 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Automatizaciones · Fernando Delgado Izquierdo</title>
-<meta name="description" content="Automatizaciones en Python y Claude hechas en Obrescam: radar de licitaciones, planes de seguridad, memorias técnicas, clasificación de correos y avisos de flota.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="style.css?v=9">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Desarrollo · Fernando Delgado Izquierdo</title>
+<meta http-equiv="refresh" content="0; url=desarrollo.html">
+<link rel="canonical" href="desarrollo.html">
 </head>
-<body data-page="automatizaciones">
-<div id="prog"></div>
-<div id="cur"></div>
-<header class="bar mono" id="bar">
-  <a class="bar-brand" href="index.html" aria-label="Inicio">F.D.</a>
-  <nav class="bar-nav" aria-label="Secciones"><a href="desarrollo.html" aria-current="page">Desarrollo</a><a href="administracion.html">Administración</a><a href="socorrismo.html">Socorrismo</a><a href="trayectoria.html">Trayectoria</a><a href="contacto.html">Contacto</a></nav>
-  <div class="bar-r"><button class="bar-mot mono" id="mot" aria-pressed="false" title="Pausar o reanudar los movimientos continuos">Movimiento: sí</button><span id="pct">00</span><button class="bar-menu mono" id="menu" aria-expanded="false" aria-controls="ov">Índice</button></div>
-</header>
-<nav class="overlay" id="ov" aria-label="Índice"><a href="index.html">Inicio</a><a href="desarrollo.html">Desarrollo</a><a href="automatizaciones.html">Automatizaciones</a><a href="administracion.html">Administración</a><a href="socorrismo.html">Socorrismo</a><a href="trayectoria.html">Trayectoria</a><a href="contacto.html">Contacto</a></nav>
-<main>
-<div class="autopg" id="top">
-  <div class="wrap">
-    <div class="chap mono"><span>Desarrollo · Automatizaciones</span><span>Python · Playwright · Word · Claude</span></div>
-    <h1 class="mega xl"><span class="o">Automatizaciones</span><span class="f" aria-hidden="true">Automatizaciones</span></h1>
-    <p class="page-lead">Las que desarrollé en Obrescam con Python y Claude, del estudio de licitaciones a la documentación de seguridad. En todas, la IA hace lo que no se puede escribir como una regla fija y el código comprueba el resultado.</p>
-
-    <h2 class="case-t">Radar de licitaciones</h2>
-    <div class="vr-top">
-      <p class="lead">Una tarea programada recorre cada semana el ciclo completo del estudio de licitaciones públicas de obra de la provincia: busca y descarga lo nuevo, transcribe el presupuesto a un Excel de estudio, lo valida contra el pliego, avisa por correo y, en las que se decide presentar, analiza el pliego.</p>
-      <ul class="spec">
-        <li><b>8</b><span>pasos encadenados, del buscador al calendario de plazos</span></li>
-        <li><b>Al céntimo</b><span>el estudio cuadra con el total del pliego, salvo redondeos de uno o dos céntimos</span></li>
-        <li><b>70/70</b><span>comprobaciones correctas en una ejecución con 10 licitaciones nuevas (unos 400 MB)</span></li>
-        <li><b>12–169</b><span>partidas por presupuesto, con una estructura distinta en cada licitación</span></li>
-      </ul>
-    </div>
-
-    <div class="sec-t"><h2>Mapa del sistema</h2><span class="mono">El flujo completo, de la plataforma al calendario</span></div>
-    <figure class="dg" id="dg">
-      <svg id="dg-svg" viewBox="0 0 1200 540" role="img" aria-labelledby="dg-title dg-desc" xmlns="http://www.w3.org/2000/svg"><title id="dg-title">Mapa del Radar de licitaciones</title><desc id="dg-desc">Flujo de ocho pasos: búsqueda, clasificación contra las carpetas ya procesadas, descarga, transcripción del presupuesto por IA, validación con repetición si no cuadra, registro y avisos, decisión de una persona, análisis del pliego por IA y calendario de plazos.</desc><defs><marker id="dg-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="dg-mk" d="M1 1L9 5L1 9"/></marker></defs><g class="dg-n "><rect class="dg-box dg-src" x="20" y="36" width="190" height="96"/><text class="dg-k" x="34" y="56">FUENTE</text><text class="dg-t" x="34" y="83">Plataforma</text><text class="dg-s" x="34" y="103">de Contratación del</text><text class="dg-s" x="34" y="119">Sector Público</text></g><g class="dg-n "><rect class="dg-box" x="250" y="36" width="190" height="96"/><text class="dg-k" x="264" y="56">CÓDIGO</text><text class="dg-t" x="264" y="83">Búsqueda</text><text class="dg-s" x="264" y="103">cada semana: obras de la</text><text class="dg-s" x="264" y="119">provincia → cola</text></g><g class="dg-n "><rect class="dg-box" x="480" y="36" width="190" height="96"/><text class="dg-k" x="494" y="56">CÓDIGO</text><text class="dg-t" x="494" y="83">Clasificación</text><text class="dg-s" x="494" y="103">nuevo, actualizado</text><text class="dg-s" x="494" y="119">o ya procesado</text></g><g class="dg-n "><rect class="dg-box" x="710" y="36" width="190" height="96"/><text class="dg-k" x="724" y="56">CÓDIGO</text><text class="dg-t" x="724" y="83">Descarga</text><text class="dg-s" x="724" y="103">una carpeta por licitación</text><text class="dg-s" x="724" y="119">con sus metadatos</text></g><g class="dg-n dg-on"><rect class="dg-box dg-ai" x="940" y="36" width="190" height="96"/><text class="dg-k" x="954" y="56">IA</text><text class="dg-t" x="954" y="83">Presupuesto</text><text class="dg-s" x="954" y="103">transcribe el presupuesto</text><text class="dg-s" x="954" y="119">a un Excel de estudio</text></g><g class="dg-n "><rect class="dg-box" x="940" y="300" width="190" height="96"/><text class="dg-k" x="954" y="320">CÓDIGO</text><text class="dg-t" x="954" y="347">Validación</text><text class="dg-s" x="954" y="367">el total cuadra con el</text><text class="dg-s" x="954" y="383">pliego y no falta nada</text></g><g class="dg-n "><rect class="dg-box" x="710" y="300" width="190" height="96"/><text class="dg-k" x="724" y="320">CÓDIGO</text><text class="dg-t" x="724" y="347">Registro y avisos</text><text class="dg-s" x="724" y="367">estado, plazos y vencidas;</text><text class="dg-s" x="724" y="383">envía resumen y decisión</text></g><g class="dg-n dg-on"><rect class="dg-box dg-human" x="480" y="300" width="190" height="96"/><text class="dg-k" x="494" y="320">PERSONA · POR CORREO</text><text class="dg-t" x="494" y="347">Decisión</text><text class="dg-s" x="494" y="367">¿vamos a esta</text><text class="dg-s" x="494" y="383">licitación?</text></g><g class="dg-n dg-on"><rect class="dg-box dg-ai" x="250" y="300" width="190" height="96"/><text class="dg-k" x="264" y="320">IA · SI VAMOS</text><text class="dg-t" x="264" y="347">Análisis del pliego</text><text class="dg-s" x="264" y="367">criterios, clasificación,</text><text class="dg-s" x="264" y="383">visita y sobres · lun y jue</text></g><g class="dg-n "><rect class="dg-box" x="20" y="300" width="190" height="96"/><text class="dg-k" x="34" y="320">CÓDIGO</text><text class="dg-t" x="34" y="347">Calendario</text><text class="dg-s" x="34" y="367">plazos, cambios de fecha</text><text class="dg-s" x="34" y="383">y resumen de los miércoles</text></g><path class="dg-l dg-flow " d="M214 84H246" marker-end="url(#dg-a)"/><path class="dg-l dg-flow " d="M444 84H476" marker-end="url(#dg-a)"/><path class="dg-l dg-flow " d="M674 84H706" marker-end="url(#dg-a)"/><path class="dg-l dg-flow " d="M904 84H936" marker-end="url(#dg-a)"/><path class="dg-l dg-flow " d="M1035 136V296" marker-end="url(#dg-a)"/><path class="dg-l dg-flow dg-ret" d="M1105 296V136" marker-end="url(#dg-a)"/><text class="dg-k dg-r" x="1128" y="200">SI NO</text><text class="dg-k dg-r" x="1128" y="214">CUADRA,</text><text class="dg-k dg-r" x="1128" y="228">SE REPITE</text><path class="dg-l dg-flow " d="M936 348H904" marker-end="url(#dg-a)"/><path class="dg-l dg-flow " d="M706 348H674" marker-end="url(#dg-a)"/><path class="dg-l dg-flow " d="M476 348H444" marker-end="url(#dg-a)"/><path class="dg-l dg-flow " d="M246 348H214" marker-end="url(#dg-a)"/><g class="dg-n"><rect class="dg-box dg-store" x="480" y="176" width="190" height="46"/><text class="dg-k" x="575" y="204" text-anchor="middle">CARPETAS YA PROCESADAS</text></g><path class="dg-l dg-flow " d="M545 136V172" marker-end="url(#dg-a)"/><path class="dg-l dg-flow " d="M605 172V136" marker-end="url(#dg-a)"/><path class="dg-l dg-flow dg-dash" d="M575 400V430" marker-end="url(#dg-a)"/><text class="dg-k" x="575" y="452" text-anchor="middle">NO VAMOS: SE ARCHIVA</text><path class="dg-l dg-flow dg-dash" d="M345 400V430" marker-end="url(#dg-a)"/><text class="dg-k" x="345" y="452" text-anchor="middle">EXCEL DE ANÁLISIS</text><path class="dg-l dg-dash dg-flow" d="M805 400V486H115V402" marker-end="url(#dg-a)"/><text class="dg-k dg-lab" x="460" y="480" text-anchor="middle">PLAZOS</text><rect class="dg-box" x="20" y="510" width="26" height="16"/><text class="dg-k" x="56" y="522">CÓDIGO</text><rect class="dg-box dg-ai" x="150" y="510" width="26" height="16"/><text class="dg-k" x="186" y="522">IA</text><rect class="dg-box dg-human" x="240" y="510" width="26" height="16"/><text class="dg-k" x="276" y="522">PERSONA</text><rect class="dg-box dg-store" x="380" y="510" width="26" height="16"/><text class="dg-k" x="416" y="522">ARCHIVOS Y DATOS</text></svg>
-      <figcaption class="dg-cap mono">Desliza para ver el mapa entero en pantallas pequeñas.</figcaption>
-    </figure>
-    <ol class="pipe" id="pipe" aria-label="Pasos del radar">
-      <span class="pipe-fill" aria-hidden="true"></span>
-      <li><div><span class="mono">Paso 1</span><h3>Búsqueda</h3></div><p>Busca en la Plataforma de Contratación del Sector Público las licitaciones de obra de la provincia y construye la cola de expedientes.</p><span class="by mono">Código</span></li>
-      <li><div><span class="mono">Paso 2</span><h3>Clasificación</h3></div><p>La compara con las carpetas existentes y marca cada expediente como nuevo, actualizado (si cambió su firma) o ya procesado. Compara expediente y organismo, y si hay una colisión no mezcla nada y avisa.</p><span class="by mono">Código</span></li>
-      <li><div><span class="mono">Paso 3</span><h3>Descarga</h3></div><p>Descarga los documentos a una carpeta por licitación, con un archivo de metadatos que guarda su estado.</p><span class="by mono">Código</span></li>
-      <li><div><span class="mono">Paso 4</span><h3>Presupuesto</h3></div><p>Su estructura cambia en cada licitación, así que una IA transcribe el presupuesto del proyecto al Excel de estudio, resume las mediciones, clasifica los planos y detecta los gremios que intervienen.</p><span class="by ai mono">IA</span></li>
-      <li><div><span class="mono">Paso 5</span><h3>Validación</h3></div><p>Comprueba que el total cuadra con el del pliego y que están todos los documentos y la fila del registro. Si algo falla, se revisa y se repite hasta que coincide.</p><span class="by mono">Código</span></li>
-      <li><div><span class="mono">Paso 6</span><h3>Avisos</h3></div><p>Actualiza el estado, los plazos y el registro, archiva las vencidas y envía dos correos: un resumen y otro con botones para decidir si se va a cada licitación.</p><span class="by mono">Código</span></li>
-      <li><div><span class="mono">Paso 7</span><h3>Análisis del pliego</h3></div><p>En las que se decide presentar, genera un análisis del pliego: criterios de valoración, clasificación exigida, visita, sobres y avisos.</p><span class="by ai mono">IA</span></li>
-      <li><div><span class="mono">Paso 8</span><h3>Calendario</h3></div><p>Deja los plazos en un calendario, propaga los cambios de fecha y manda cada miércoles un resumen semanal por correo.</p><span class="by mono">Código</span></li>
-    </ol>
-
-    <div class="auto" style="margin-top:clamp(40px,7vh,80px)">
-      <article>
-        <span class="mono" style="color:var(--signal)">Python</span>
-        <h4>Lo mecánico, con código</h4>
-        <p>Buscar, comparar carpetas, descargar, validar totales, mandar correos y llevar el calendario son tareas que siempre se hacen igual. Con scripts son rápidas, repetibles y fáciles de comprobar. Hasta el resumen semanal del miércoles se hizo sin IA.</p>
-        <div class="tags mono"><span>Python</span><span>Automatización web</span><span>Excel</span><span>Outlook</span><span>Tareas programadas</span><span>Servidor local</span></div>
-      </article>
-      <article>
-        <span class="mono" style="color:var(--signal)">IA</span>
-        <h4>Lo que cambia, con IA</h4>
-        <p>Cada presupuesto y cada pliego tienen una estructura distinta, y transcribir partidas o leer los criterios de valoración no se puede programar como una regla fija. La IA lee cada documento y aplica siempre el mismo criterio, y el paso de validación comprueba el resultado contra el total del pliego.</p>
-        <div class="tags mono"><span>Lectura de PDF</span><span>Transcripción de presupuestos</span><span>Análisis del pliego</span></div>
-      </article>
-    </div>
-    <ul class="rows" id="rows-r" style="margin-top:clamp(40px,7vh,80px)"></ul>
-    <p class="page-lead" style="margin-top:clamp(28px,5vh,56px)">El resultado: cada semana la empresa recibe el resumen de las licitaciones de obra, con sus plazos y un estudio de presupuesto ya transcrito y validado, y decide con un clic a cuáles va.</p>
-    <a class="lnk mono" href="assets/docs/radar-obrescam-licitaciones-readme.pdf" target="_blank" rel="noopener" data-cur>README del Radar (versión inicial)</a>
-
-    <div class="sec-t"><h2>Lo que tienen en común</h2><span class="mono">El mismo patrón en todas</span></div>
-    <ol class="common">
-      <li><span class="mono">Entra</span><h3>Documentos</h3><p>Pliegos, presupuestos, correos, facturas, planos o plantillas.</p></li>
-      <li><span class="mono">IA o reglas</span><h3>Interpretan</h3><p>Lo que cambia en cada documento, con el mismo criterio siempre.</p></li>
-      <li><span class="mono">Código</span><h3>Valida</h3><p>Totales que cuadran, cobertura, normativa y casos de prueba.</p></li>
-      <li><span class="mono">Persona</span><h3>Decide</h3><p>Nada se envía ni se presenta sin que alguien lo revise o lo confirme.</p></li>
-    </ol>
-    <h2 class="case-t">Más automatizaciones</h2>
-    <div class="sec-t"><h2>Casos</h2><span class="mono">Pulsa una fila para ver el detalle</span></div>
-    <ul class="rows" id="rows-a"></ul>
-    <p class="note mono">Descritas en general, sin datos de obras, clientes ni importes.</p>
-
-    <a class="next" href="administracion.html" data-cur><span class="next-in"><span class="mono">Siguiente</span><span class="next-t">Administración</span></span><svg viewBox="0 0 56 36" fill="none" stroke="currentColor" stroke-width="2"><path d="M0 18h52M36 2l16 16-16 16"/></svg></a>
-    <div class="foot2 mono"><span>© 2026 Fernando Delgado Izquierdo</span><span>Cuenca, España</span></div>
-  </div>
-</div>
-</main>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-<script src="app.js?v=6"></script>
+<body>
+<p>Esta página se ha movido a <a href="desarrollo.html">Desarrollo</a>.</p>
 </body>
 </html>
