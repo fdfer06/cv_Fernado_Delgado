@@ -51,6 +51,50 @@ var SOS_F = [
 ];
 var SKILLS = ["Socorrismo acuático", "Primeros auxilios", "Atención a personas", "Dinamización", "Prevención de riesgos", "Supervisión", "Coordinación de servicios", "Calma"];
 var TICK = ["Unity", "C#", "FishNet", "VR/XR", "Meta Quest", "Python", "Playwright", "Power BI", "Gestión documental", "Socorrismo acuático", "Primeros auxilios", "Monitoraje", "DigComp C2", "Anthropic Academy"];
+var RADAR = [
+  { t: "Cómo ha crecido", s: "De un buscador de licitaciones a un sistema con decisión, calendario y análisis", d: "Jul — Dic 2026", open: [
+    "Jul · Primera versión: búsqueda y descarga de licitaciones y correos de aviso a la dirección.",
+    "Ago · La carpeta permanente de estudios pasa a ser la fuente de verdad, para no reprocesar lo ya hecho.",
+    "Sep · Botones para decidir si se va a cada licitación, calendario compartido, propagación de cambios de plazo y la Etapa 2: análisis automático del pliego.",
+    "Oct · Adaptación a un cambio de tabla en el portal, validación con códigos de error estables y lectura de PDF con texto cifrado.",
+    "Dic · Alta manual de licitaciones privadas y resumen semanal por correo."] },
+  { t: "Problemas que tuve que resolver", s: "Duplicados, firmas, rutas, PDF cifrados y coste", d: "Ingeniería", open: [
+    "Expedientes repetidos entre organismos: se compara expediente y organismo y, si hay una colisión, no mezcla nada y avisa.",
+    "Falsas \"actualizadas\": cambios irrelevantes en la firma de un expediente lo marcaban como actualizado.",
+    "Rutas muy largas en las carpetas de red.",
+    "PDF con texto ilegible por una fuente cifrada.",
+    "Proyectos con presupuestos incoherentes: el sistema añade una línea de ajuste documentada en lugar de forzar precios.",
+    "Coste: repartir el trabajo entre muchos agentes en paralelo agotó el límite mensual, así que ahora procesa una licitación cada vez."] }
+];
+var AUTO = [
+  { t: "autoPSS · Planes de seguridad y salud", s: "Genera el borrador del plan de cada obra a partir de su documentación", d: "2026", open: [
+    "Lee proyecto, memoria, presupuesto y estudio de seguridad, incluso escaneados, y extrae unos 30 datos, cada uno con su documento, página y nivel de confianza.",
+    "Detecta las actividades de la obra a partir de las partidas del presupuesto, con más de 50 reglas de detección.",
+    "Monta el documento con una biblioteca de 595 fichas prefabricadas (fases, maquinaria y medios auxiliares), elegidas según las actividades y los riesgos de la obra, y revisa los 10 riesgos especiales de la normativa.",
+    "Si no hay estudio de seguridad que desarrollar, propone un documento de gestión preventiva en lugar de un plan. Uno de 67 páginas salió con 0 errores.",
+    "Controles automáticos: matriz de cobertura, revisión de la salida, normativa derogada y revisión independiente. Los revisores detectaron 7 de 7 y 6 de 8 errores sembrados a propósito.",
+    "No envía nada sin confirmación: deja el borrador para que lo revise un técnico de prevención.",
+    "Python, python-docx, PyMuPDF, Word por COM, tarea programada y un panel de evolución."] },
+  { t: "autoMemoria · Memorias técnicas de licitación", s: "Genera memorias completas coordinando agentes de Claude", d: "2026 · en evolución", open: [
+    "Coordina hasta tres agentes de Claude a la vez, con scripts que montan, comprueban y programan el trabajo.",
+    "Controla automáticamente los rangos de páginas y genera planos y diagramas de Gantt en A3 con matplotlib.",
+    "La primera ejecución completa dio 236 páginas y unas 125.000 palabras. El rediseño en dos versiones (75 y 100 páginas, unas 47.000 palabras) reduce el texto generado en torno a un 60 %.",
+    "Incluye rondas de revisión y deja documentadas las decisiones de integración.",
+    "Python, agentes de Claude, una skill propia de Claude Code, Word y PDF."] },
+  { t: "Clasificador de correos y facturas, sin API", s: "Ordena correos y facturas con reglas y OCR, sin coste por documento", d: "2026", open: [
+    "Clasifica correos y las facturas adjuntas con un motor de reglas, sin llamar a ninguna API de IA.",
+    "Lee PDF, aplica OCR con el lector de imágenes de Windows y valida el CIF con su dígito de control.",
+    "Se entrenó y se auditó contra una referencia en Excel, y mejoró por iteraciones: 81,0 %, 82,5 % y 83,0 % de decisiones automáticas.",
+    "Sobre 1.402 correos decidió sola el 83,0 %, con 0 errores medidos: 351 de 416 compras y 813 de 986 del resto."] },
+  { t: "Avisos de vehículos caducados", s: "Una alerta semanal de ITV, seguro, impuesto y aceite", d: "2026", open: [
+    "Avisa cada semana por correo de lo que caduca o está próximo, a partir de la flota en Excel y los PDF de cada vehículo.",
+    "Valida la matrícula en tres puntos: la carpeta, el contenido y el nombre del archivo.",
+    "Se probó con carpetas simuladas y casos adversos, y se corrigió un fallo que generaba falsos avisos.",
+    "Python, lectura de PDF, Excel, Outlook y una tarea programada."] },
+  { t: "EPI AutoDoc RRHH", s: "Genera los documentos de entrega de EPIs desde una plantilla Word", d: "2026", open: [
+    "Pide los datos del trabajador por consola, valida campos y fecha, sustituye los marcadores y deja el documento listo para imprimir.",
+    "Python, python-docx y plantillas Word corporativas."], link: ["assets/docs/epi-autodoc-rrhh-manual.pdf", "Leer el manual"] }
+];
 var YEARS = [
   { y: "2023", i: [
     { k: "f", n: "Iworking", r: "Desarrollo de aplicaciones multimedia: C#, 3D, Unity, VR y AR", d: "Jul" },
@@ -98,6 +142,7 @@ function fill(id, arr, off) {
 function rep(arr, n) { var h = ""; for (var i = 0; i < n; i++) { h += arr.map(function (t) { return "<span>" + esc(t) + "</span>"; }).join(""); } return h; }
 
 fill("#rows-f", FORM, "f"); fill("#rows-e", EXPE, "e"); fill("#rows-s1", SOS_E, "s"); fill("#rows-s2", SOS_F, "t");
+fill("#rows-r", RADAR, "r"); fill("#rows-a", AUTO, "a");
 if ($("#hz-track")) {
   $("#hz-track").innerHTML = YEARS.map(function (y) {
     return '<article class="yr' + (y.i.length > 5 ? " wide" : "") + '"><h2 class="yr-n">' + y.y + "</h2><ul>" + y.i.map(function (it) {
@@ -367,6 +412,19 @@ if ($("#gauge")) {
     onUpdate: function (s) {
       depth.textContent = (s.progress * 3).toFixed(1).replace(".", ",") + " m";
       buoy.style.top = (s.progress * 100) + "%";
+    } });
+}
+
+/* radar: la línea del flujo se rellena y cada paso se enciende al llegar */
+var pipe = $("#pipe");
+if (pipe) {
+  var pfill = $(".pipe-fill", pipe), steps = $$("li", pipe);
+  steps.forEach(function (li) { li.classList.remove("on"); });
+  ScrollTrigger.create({ trigger: pipe, start: "top 65%", end: "bottom 55%", scrub: true,
+    onUpdate: function (s) {
+      pfill.style.transform = "scaleY(" + s.progress + ")";
+      var h = pipe.offsetHeight;
+      steps.forEach(function (li) { li.classList.toggle("on", (li.offsetTop + 30) / h <= s.progress + 0.001); });
     } });
 }
 
